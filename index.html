@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Myanmar Innovation Park - Interactive Submission</title>
+  <meta name="description" content="Interactive Government Submission for Myanmar Innovation Park, including location, landmarks, site photos, zoning, master plan, road network, and road sections.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Myanmar Innovation Park">
+  <meta property="og:description" content="Interactive Government Submission with location, zoning, master plan, and road network views.">
+  <meta property="og:image" content="preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Myanmar Innovation Park">
+  <meta name="twitter:description" content="Interactive Government Submission with location, zoning, master plan, and road network views.">
+  <meta name="twitter:image" content="preview.jpg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111315;
+      --ink: #f7f4ec;
+      --muted: #c6c1b5;
+      --line: rgba(255, 255, 255, 0.18);
+      --panel: rgba(17, 19, 21, 0.82);
+      --panel-solid: #1a1d20;
+      --blue: #2c6da8;
+      --cyan: #28a9c7;
+      --green: #6bbf59;
+      --yellow: #f3ca4f;
+      --orange: #df8e3b;
+      --purple: #8b67b7;
+      --red: #db4d4d;
+      --cream: #f1e3bd;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      padding: 8px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(17, 19, 21, 0.86);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 220px;
+    }
+
+    .brand strong {
+      font-size: 15px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .nav a {
+      flex: 0 0 auto;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    main {
+      padding-top: 56px;
+    }
+
+    .scene {
+      min-height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
+      align-items: stretch;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stage {
+      position: relative;
+      min-height: calc(100vh - 56px);
+      overflow: hidden;
+      background: #0c0d0e;
+    }
+
+    .stage img.base {
+      width: 100%;
+      height: 100%;
+      min-height: calc(100vh - 56px);
+      object-fit: contain;
+      display: block;
+      background: #f5f5f5;
+    }
+
+    .stage.fill img.base {
+      object-fit: cover;
+    }
+
+    .side {
+      min-height: calc(100vh - 56px);
+      padding: 28px;
+      background: var(--panel-solid);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .side h1,
+    .side h2 {
+      margin: 0;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .side h1 {
+      font-size: clamp(34px, 6vw, 76px);
+    }
+
+    .side h2 {
+      font-size: clamp(25px, 3vw, 42px);
+    }
+
+    .kicker {
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .bodycopy {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .toolbar,
+    .chips,
+    .mini-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool,
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink);
+      min-height: 36px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    .tool:hover,
+    .tool.is-active,
+    .chip:hover,
+    .chip.is-active {
+      border-color: var(--cream);
+      background: rgba(241, 227, 189, 0.18);
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hotspot {
+      position: absolute;
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #111;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 0 7px rgba(223, 142, 59, 0.28), 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .hotspot:hover,
+    .hotspot.is-active {
+      transform: scale(1.08);
+      background: var(--cream);
+    }
+
+    .floating-note {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      z-index: 5;
+      width: min(420px, calc(100% - 48px));
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+    }
+
+    .floating-note h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .floating-note p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .distance-overlay,
+    .road-overlay,
+    .zone-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .ring {
+      position: absolute;
+      left: 62.4%;
+      top: 43.4%;
+      transform: translate(-50%, -50%);
+      border: 3px solid rgba(223, 142, 59, 0.82);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 180ms ease, width 180ms ease, height 180ms ease;
+      background: rgba(223, 142, 59, 0.08);
+    }
+
+    .ring.is-active {
+      opacity: 1;
+    }
+
+    .pin {
+      position: absolute;
+      left: 62.4%;
+      top: 43.4%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 8px rgba(219, 77, 77, 0.24);
+    }
+
+    .photo-browser {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .thumb-stack {
+      display: grid;
+      gap: 6px;
+    }
+
+    .photo-meta {
+      min-height: 76px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .photo-meta strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .photo-meta span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .dashboard {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: minmax(360px, 0.95fr) minmax(0, 1.05fr);
+      gap: 24px;
+      align-items: center;
+      min-height: calc(100vh - 56px);
+      background: #f4f0e6;
+      color: #1a1a1a;
+    }
+
+    .dashboard h2 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 54px);
+    }
+
+    .dashboard p {
+      color: #505050;
+      line-height: 1.55;
+    }
+
+    .donut {
+      width: min(58vw, 460px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(var(--green) 0 68%, var(--cyan) 68% 75%, var(--purple) 75% 78%, #a8c06c 78% 100%);
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+    }
+
+    .donut::after {
+      content: "89.5 Acres";
+      width: 48%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #f4f0e6;
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .bars {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .bar {
+      display: grid;
+      gap: 5px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .track {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .fill {
+      height: 100%;
+      width: var(--w);
+      background: var(--c);
+    }
+
+    .zone-tint {
+      position: absolute;
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      background: var(--zone-color);
+      opacity: 0;
+      transition: opacity 160ms ease;
+      z-index: 3;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .zone-tint.is-active {
+      opacity: 0.34;
+    }
+
+    .legend-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .legend-item {
+      display: grid;
+      grid-template-columns: 14px 1fr auto;
+      gap: 9px;
+      align-items: center;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .legend-item.is-active,
+    .legend-item:hover {
+      border-color: var(--line);
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--swatch);
+    }
+
+    .plot-hotspot {
+      position: absolute;
+      z-index: 4;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      background: rgba(45, 109, 168, 0.32);
+      color: #fff;
+      border-radius: 8px;
+      min-width: 58px;
+      min-height: 38px;
+      cursor: pointer;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+    }
+
+    .plot-hotspot:hover,
+    .plot-hotspot.is-active {
+      background: rgba(243, 202, 79, 0.44);
+      color: #111;
+    }
+
+    .road-line {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.16;
+      transition: opacity 160ms ease;
+    }
+
+    .road-line.is-active {
+      opacity: 0.92;
+      stroke-dasharray: 18 14;
+      animation: dash 1.25s linear infinite;
+    }
+
+    @keyframes dash {
+      to {
+        stroke-dashoffset: -64;
+      }
+    }
+
+    .section-switch {
+      display: grid;
+      gap: 10px;
+    }
+
+    .section-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 13px;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .section-card.is-active,
+    .section-card:hover {
+      border-color: var(--cream);
+      background: rgba(241, 227, 189, 0.12);
+    }
+
+    .section-card strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .section-card span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .title-overlay {
+      position: absolute;
+      left: 32px;
+      top: 32px;
+      z-index: 4;
+      max-width: 560px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(17, 19, 21, 0.72);
+      backdrop-filter: blur(14px);
+    }
+
+    .title-overlay h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 58px);
+      line-height: 1.05;
+    }
+
+    .title-overlay p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1060px) {
+      .scene {
+        grid-template-columns: 1fr;
+      }
+
+      .stage,
+      .stage img.base,
+      .side {
+        min-height: auto;
+      }
+
+      .stage {
+        height: min(72vh, 720px);
+      }
+
+      .side {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        position: sticky;
+        min-height: auto;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      main {
+        padding-top: 0;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .nav {
+        width: 100%;
+      }
+
+      .stage {
+        height: 62vh;
+      }
+
+      .side,
+      .dashboard {
+        padding: 20px;
+      }
+
+      .title-overlay,
+      .floating-note {
+        left: 14px;
+        right: 14px;
+        width: auto;
+      }
+
+      .title-overlay {
+        top: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Myanmar Innovation Park</strong>
+      <span>Interactive Government Submission</span>
+    </div>
+    <nav class="nav" aria-label="Interactive sections">
+      <a href="#location">Location</a>
+      <a href="#landmarks">Landmarks</a>
+      <a href="#photos">Site Photos</a>
+      <a href="#area">Area</a>
+      <a href="#zoning">Zoning</a>
+      <a href="#masterplan">Master Plan</a>
+      <a href="#roads">Roads</a>
+      <a href="#sections">Sections</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="scene" id="intro">
+      <div class="stage">
+        <img class="base" src="20260623_Myanmar_Innovation_Park_Government_Submission_Revised_assets/slide-01.jpg" alt="Myanmar Innovation Park cover">
+        <div class="title-overlay">
+          <h2>互動版提案入口</h2>
+          <p>將原 PDF 的核心圖面轉成可點選、可切換、可導覽的網頁簡報。</p>
+        </div>
+      </div>
+      <aside class="side">
+        <span class="kicker">Interactive layer</span>
+        <h1>從靜態簡報變成導覽工具</h1>
+        <p class="bodycopy">這一版保留原簡報視覺，但把政府審查時最需要理解的基地關係、分區、面積、道路與現況照片做成互動說明。</p>
+        <div class="metric-list">
+          <div class="metric"><strong>22</strong><span>原始投影片頁數</span></div>
+          <div class="metric"><strong>8</strong><span>互動章節</span></div>
+          <div class="metric"><strong>89.5</strong><span>Acres site area</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="scene" id="location">
+      <div class="stage">
+        <img class="base" src="20260623_Myanmar_Innovation_Park_Government_Submission_Revised_assets/slide-03.jpg" alt="City scale location map">
+        <div class="distance-overlay" aria-hidden="true">
+          <div class="ring is-active" data-ring="1.5" style="width: 13%; height: 18%;"></div>
+          <div class="ring" data-ring="2.6" style="width: 24%; height: 34%;"></div>
+          <div class="ring" data-ring="7" style="width: 46%; height: 64%;"></div>
+          <div class="pin"></div>
+        </div>
+        <div class="floating-note" id="locationNote">
+          <h3>1.5 km immediate context</h3>
+          <p>Use the distance buttons to explain the site from immediate access to the wider Thanlyin and Thilawa industrial network.</p>
+        </div>
+      </div>
+      <aside class="side">
+        <span class="kicker">Page 3</span>
+        <h2>City Scale</h2>
+        <p class="bodycopy">把原本一張靜態地圖變成距離圈切換，讓審查者快速理解基地區位與產業節點的關係。</p>
+        <div class="toolbar" id="distanceButtons">
+          <button class="tool is-active" data-distance="1.5">1.5 km</button>
+          <button class="tool" data-distance="2.6">2.6 km</button>
+          <button class="tool" data-distance="7">7 km</button>
+        </div>
+        <div class="metric-list">
+          <div class="metric"><strong>89.5 Acres</strong><span>Proposed site area</span></div>
+          <div class="metric"><strong>Bago River Road</strong><span>Site access corridor</span></div>
+          <div class="metric"><strong>Thilawa SEZ</strong><span>Nearby industrial driver</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="scene" id="landmarks">
+      <div class="stage">
+        <img class="base" src="20260623_Myanmar_Innovation_Park_Government_Submission_Revised_assets/slide-04.jpg" alt="Surrounding landmarks">
+        <button class="hotspot is-active" style="left: 61%; top: 42%;" data-landmark="university">1</button>
+        <button class="hotspot" style="left: 66%; top: 35%;" data-landmark="pagoda">2</button>
+        <button class="hotspot" style="left: 57%; top: 29%;" data-landmark="bridge">3</button>
+        <button class="hotspot" style="left: 70%; top: 45%;" data-landmark="sez">4</button>
+        <div class="floating-note" id="landmarkNote">
+          <h3>East Yangon University</h3>
+          <p>Education anchor near the project area, useful for positioning training, innovation, and workforce development programs.</p>
+        </div>
+      </div>
+      <aside class="side">
+        <span class="kicker">Page 4</span>
+        <h2>Surrounding Landmarks</h2>
+        <p class="bodycopy">點選地圖熱點，將地標照片與說明連回基地位置。這比固定四張圖片更像基地導覽。</p>
+        <div class="chips" id="landmarkButtons">
+          <button class="chip is-active" data-landmark="university">University</button>
+          <button class="chip" data-landmark="pagoda">Pagoda</button>
+          <button class="chip" data-landmark="bridge">Bridge</button>
+          <button class="chip" data-landmark="sez">Thilawa SEZ</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="scene" id="photos">
+      <div class="stage">
+        <img id="photoSlide" class="base" src="20260623_Myanmar_Innovation_Park_Government_Submission_Revised_assets/slide-05.jpg" alt="Site photo group">
+        <div class="floating-note" id="photoNote">
+          <h3>VIEW-01</h3>
+          <p>Entry context and immediate site condition. Use this mode to present site photos as a guided field survey rather than six static pages.</p>
+        </div>
+      </div>
+      <aside class="side">
+        <span class="kicker">Pages 5-10</span>
+        <h2>Site Photos</h2>
+        <p class="bodycopy">把六頁現況照片整理成同一個瀏覽器，可依 View 組別切換，並用標籤指出 railway、drain、open land 等重點。</p>
+        <div class="photo-browser">
+          <div class="thumb-stack" id="photoButtons">
+            <button class="tool is-active" data-page="5">01</button>
+            <button class="tool" data-page="6">02</button>
+            <button class="tool" data-page="7">03</button>
+            <button class="tool" data-page="8">04</button>
+            <button class="tool" data-page="9">05</button>
+            <button class="tool" data-page="10">06</button>
+          </div>
+          <div class="photo-meta" id="photoMeta">
+            <strong>VIEW-01</strong>
+            <span>General entry and site approach views.</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="dashboard" id="area">
+      <div>
+        <span class="kicker" style="color:#8a6a22;">Page 11</span>
+        <h2>Area Schedule Dashboard</h2>
+        <p>將原本密集表格轉為可掃讀的比例圖。政府審查時可以先看土地配置，再回到原表格確認細項。</p>
+        <div class="bars">
+          <div class="bar">
+            <div class="bar-label"><strong>Industrial Zone</strong><span>61.21 ac / 68%</span></div>
+            <div class="track"><div class="fill" style="--w:68%; --c:var(--green);"></div></div>
+          </div>
+          <div class="bar">
+            <div class="bar-label"><strong>Sustainable Community</strong><span>6.29 ac / 7%</span></div>
+            <div class="track"><div class="fill" style="--w:7%; --c:var(--cyan);"></div></div>
+          </div>
+          <div class="bar">
+            <div class="bar-label"><strong>Management & Facility</strong><span>2.30 ac / 3%</span></div>
+            <div class="track"><div class="fill" style="--w:3%; --c:var(--purple);"></div></div>
+          </div>
+          <div class="bar">
+            <div class="bar-label"><strong>Circulation & Greenery</strong><span>19.72 ac / 22%</span></div>
+            <div class="track"><div class="fill" style="--w:22%; --c:#a8c06c;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="donut" aria-label="Land use proportion chart"></div>
+      </div>
+    </section>
+
+    <section class="scene" id="zoning">
+      <div class="stage">
+        <img id="zoningBase" class="base" src="20260623_Myanmar_Innovation_Park_Government_Submission_Revised_assets/slide-13.jpg" alt="Zoning plan">
+        <div class="zone-overlay" aria-hidden="true">
+          <div class="zone-tint is-active" data-zone="agri" style="--zone-color: rgba(107,191,89,0.9); left:42%; top:24%; width:30%; height:28%;"></div>
+          <div class="zone-tint" data-zone="logistic" style="--zone-color: rgba(243,202,79,0.9); left:34%; top:34%; width:24%; height:30%;"></div>
+          <div class="zone-tint" data-zone="education" style="--zone-color: rgba(44,109,168,0.9); left:21%; top:39%; width:15%; height:24%;"></div>
+          <div class="zone-tint" data-zone="community" style="--zone-color: rgba(139,103,183,0.9); left:59%; top:55%; width:24%; height:13%;"></div>
+          <div class="zone-tint" data-zone="facility" style="--zone-color: rgba(223,142,59,0.9); left:76%; top:50%; width:11%; height:18%;"></div>
+        </div>
+        <div class="floating-note" id="zoneNote">
+          <h3>Agri-Food Processing Zone</h3>
+          <p>31.17 acres, 25 plots, 51% of the industrial zone. This is the primary land allocation in the proposed industrial program.</p>
+        </div>
+      </div>
+      <aside class="side">
+        <span class="kicker">Pages 12-15</span>
+        <h2>Zoning Plan</h2>
+        <p class="bodycopy">用分區清單控制圖面 highlight，讓每個用途、面積與比例可以被逐一講解。</p>
+        <div class="toolbar" id="zoningSlideButtons">
+          <button class="tool is-active" data-zoning-slide="13">Industrial</button>
+          <button class="tool" data-zoning-slide="14">With Table</button>
+          <button class="tool" data-zoning-slide="15">Shophouse</button>
+        </div>
+        <div class="legend-list" id="zoneButtons">
+          <button class="legend-item is-active" data-zone="agri"><span class="swatch" style="--swatch:var(--green);"></span><span>Agri-Food Processing</span><strong>31.17 ac</strong></button>
+          <button class="legend-item" data-zone="logistic"><span class="swatch" style="--swatch:var(--yellow);"></span><span>Packaging & Logistic</span><strong>21.84 ac</strong></button>
+          <button class="legend-item" data-zone="education"><span class="swatch" style="--swatch:var(--blue);"></span><span>Education & Technology</span><strong>8.20 ac</strong></button>
+          <button class="legend-item" data-zone="community"><span class="swatch" style="--swatch:var(--purple);"></span><span>Sustainable Community</span><strong>6.29 ac</strong></button>
+          <button class="legend-item" data-zone="facility"><span class="swatch" style="--swatch:var(--orange);"></span><span>Management & Facility</span><strong>2.30 ac</strong></button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="scene" id="masterplan">
+      <div class="stage">
+        <img class="base" src="20260623_Myanmar_Innovation_Park_Government_Submission_Revised_assets/slide-17.jpg" alt="Master plan">
+        <button class="plot-hotspot is-active" style="left: 44%; top: 31%; width: 145px; height: 76px;" data-plot="industrial">P</button>
+        <button class="plot-hotspot" style="left: 66%; top: 53%; width: 150px; height: 48px;" data-plot="commercial">C/O/U</button>
+        <button class="plot-hotspot" style="left: 31%; top: 52%; width: 88px; height: 52px;" data-plot="education">T</button>
+        <button class="plot-hotspot" style="left: 57%; top: 45%; width: 74px; height: 48px;" data-plot="pond">R</button>
+        <div class="floating-note" id="plotNote">
+          <h3>Industrial plots</h3>
+          <p>The master plan uses 45 industrial plots as the project's main economic engine, organized around internal road access.</p>
+        </div>
+      </div>
+      <aside class="side">
+        <span class="kicker">Pages 16-17</span>
+        <h2>Master Plan Lookup</h2>
+        <p class="bodycopy">將總平面的符號變成查詢入口。點選圖面區塊即可說明功能與政府端需要注意的規劃角色。</p>
+        <div class="section-switch" id="plotButtons">
+          <button class="section-card is-active" data-plot="industrial"><strong>Industrial Plots</strong><span>P-01 to P-45 as main revenue and employment driver.</span></button>
+          <button class="section-card" data-plot="commercial"><strong>Commercial / Office / Utility</strong><span>Support services along accessible edges.</span></button>
+          <button class="section-card" data-plot="education"><strong>Training Center</strong><span>Links the innovation park to workforce development.</span></button>
+          <button class="section-card" data-plot="pond"><strong>Retention Pond</strong><span>Water management and resilient infrastructure.</span></button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="scene" id="roads">
+      <div class="stage">
+        <img class="base" src="20260623_Myanmar_Innovation_Park_Government_Submission_Revised_assets/slide-18.jpg" alt="Road network plan">
+        <svg class="road-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="road-line is-active" data-road="main" d="M 20 70 C 37 66, 55 58, 82 48" stroke="#f3ca4f" stroke-width="1.4"></path>
+          <path class="road-line is-active" data-road="secondary" d="M 24 43 C 42 40, 61 39, 83 34" stroke="#df8e3b" stroke-width="1.0"></path>
+          <path class="road-line is-active" data-road="sub" d="M 31 62 C 46 55, 60 51, 77 53" stroke="#28a9c7" stroke-width="0.9"></path>
+          <path class="road-line is-active" data-road="future" d="M 78 33 C 85 34, 89 37, 94 42" stroke="#db4d4d" stroke-width="0.85"></path>
+        </svg>
+        <div class="floating-note" id="roadNote">
+          <h3>Full road network</h3>
+          <p>Toggle road hierarchy to explain main logistics movement, secondary access, sub-road distribution, and future development connection.</p>
+        </div>
+      </div>
+      <aside class="side">
+        <span class="kicker">Page 18</span>
+        <h2>Road Network</h2>
+        <p class="bodycopy">道路圖可以用圖層切換與動線動畫說明物流車流，而不是只看彩色線段。</p>
+        <div class="chips" id="roadButtons">
+          <button class="chip is-active" data-road="main">Main Road</button>
+          <button class="chip is-active" data-road="secondary">Secondary Road</button>
+          <button class="chip is-active" data-road="sub">Sub Road</button>
+          <button class="chip is-active" data-road="future">Future Access</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="scene" id="sections">
+      <div class="stage">
+        <img id="sectionBase" class="base" src="20260623_Myanmar_Innovation_Park_Government_Submission_Revised_assets/slide-19.jpg" alt="Road system section">
+        <div class="floating-note" id="sectionNote">
+          <h3>Main & Secondary Road Junction</h3>
+          <p>Shows the primary junction logic and the relationship between traffic lanes, sidewalk, and green buffer.</p>
+        </div>
+      </div>
+      <aside class="side">
+        <span class="kicker">Pages 19-20</span>
+        <h2>Road System Sections</h2>
+        <p class="bodycopy">把工程圖拆成可切換的道路類型。簡報時先講道路層級，再切到剖面確認寬度與綠帶配置。</p>
+        <div class="section-switch" id="sectionButtons">
+          <button class="section-card is-active" data-section="junction"><strong>Main / Secondary Junction</strong><span>70 ft and 100 ft road logic with green buffer.</span></button>
+          <button class="section-card" data-section="subroad"><strong>Sub Road</strong><span>40 ft sub-road section for internal access.</span></button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="scene" id="perspective">
+      <div class="stage fill">
+        <img class="base" src="20260623_Myanmar_Innovation_Park_Government_Submission_Revised_assets/slide-21.jpg" alt="Perspective view">
+      </div>
+      <aside class="side">
+        <span class="kicker">Page 21</span>
+        <h2>Perspective View</h2>
+        <p class="bodycopy">最後用鳥瞰視角收束前面所有互動資訊：土地使用、道路層級、工業地塊與公共支援設施都回到同一張總體願景圖。</p>
+        <div class="metric-list">
+          <div class="metric"><strong>Plan</strong><span>Explains program and access.</span></div>
+          <div class="metric"><strong>Perspective</strong><span>Explains scale and development image.</span></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const assetDir = "20260623_Myanmar_Innovation_Park_Government_Submission_Revised_assets";
+
+    const distanceCopy = {
+      "1.5": ["1.5 km immediate context", "Focus on local access, surrounding parcels, and immediate development readiness."],
+      "2.6": ["2.6 km district context", "Connect the site to nearby urban and infrastructure anchors in the Thanlyin area."],
+      "7": ["7 km industrial network", "Show the larger relationship to Thanlyin Bridge No.2 and the Thilawa Special Economic Zone."]
+    };
+
+    const landmarkCopy = {
+      university: ["East Yangon University", "Education anchor near the project area, useful for positioning training, innovation, and workforce development programs."],
+      pagoda: ["Kyaik Khauk Pagoda", "Cultural landmark that helps locate the site within Thanlyin's recognizable public geography."],
+      bridge: ["Thanlyin Bridge No.2", "Regional connection point, relevant to logistics access and wider market reach."],
+      sez: ["Thilawa Special Economic Zone", "Major industrial reference point and a strong argument for industrial-zone suitability."]
+    };
+
+    const photoCopy = {
+      5: ["VIEW-01", "General entry and site approach views."],
+      6: ["VIEW-02", "Gate, approach road, and existing access conditions."],
+      7: ["VIEW-03", "Open land condition and flat development area."],
+      8: ["VIEW-04", "Existing railway on site. Important for setback and alignment discussion."],
+      9: ["VIEW-05", "Existing drain on site. Useful for water-management and setback discussion."],
+      10: ["VIEW-06", "Open site condition and vegetation edge references."]
+    };
+
+    const zoneCopy = {
+      agri: ["Agri-Food Processing Zone", "31.17 acres, 25 plots, 51% of the industrial zone. This is the primary land allocation in the proposed industrial program."],
+      logistic: ["Packaging & Logistic Zone", "21.84 acres, 14 plots, 36% of the industrial zone. This supports distribution, storage, and logistics activity."],
+      education: ["Education & Technology Zone", "8.20 acres, 6 plots, 13% of the industrial zone. This adds innovation, training, and knowledge-based support."],
+      community: ["Sustainable Community Zone", "6.29 acres for commercial, utilities, substation, and detention pond support."],
+      facility: ["Management & Facility Zone", "2.30 acres for management office, showroom, clinic, and multifunctional support."]
+    };
+
+    const plotCopy = {
+      industrial: ["Industrial plots", "The master plan uses 45 industrial plots as the project's main economic engine, organized around internal road access."],
+      commercial: ["Commercial / Office / Utility", "Support services are placed where they can serve workers, visitors, operations, and infrastructure needs."],
+      education: ["Training Center", "The training center connects the park to workforce development and long-term innovation capacity."],
+      pond: ["Retention Pond", "The retention pond gives the master plan a visible water-management and resilience component."]
+    };
+
+    const roadCopy = {
+      main: ["Main Road", "Primary logistics spine and main internal movement route."],
+      secondary: ["Secondary Road", "Distributes traffic from the main road to development parcels."],
+      sub: ["Sub Road", "Provides fine-grain internal access within plot clusters."],
+      future: ["Future Access", "Keeps the plan open for later development connection."]
+    };
+
+    const sectionCopy = {
+      junction: ["Main & Secondary Road Junction", "Shows the primary junction logic and the relationship between traffic lanes, sidewalk, and green buffer.", 19],
+      subroad: ["Sub Road", "Shows the 40 ft internal sub-road section for plot access and local circulation.", 20]
+    };
+
+    function setActive(collection, predicate) {
+      collection.forEach((el) => el.classList.toggle("is-active", predicate(el)));
+    }
+
+    document.getElementById("distanceButtons").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-distance]");
+      if (!button) return;
+      const distance = button.dataset.distance;
+      setActive(document.querySelectorAll("#distanceButtons .tool"), (el) => el === button);
+      setActive(document.querySelectorAll(".ring"), (el) => el.dataset.ring === distance);
+      const [title, body] = distanceCopy[distance];
+      document.getElementById("locationNote").innerHTML = `<h3>${title}</h3><p>${body}</p>`;
+    });
+
+    function updateLandmark(key) {
+      setActive(document.querySelectorAll("[data-landmark]"), (el) => el.dataset.landmark === key);
+      const [title, body] = landmarkCopy[key];
+      document.getElementById("landmarkNote").innerHTML = `<h3>${title}</h3><p>${body}</p>`;
+    }
+
+    document.getElementById("landmarks").addEventListener("click", (event) => {
+      const target = event.target.closest("[data-landmark]");
+      if (target) updateLandmark(target.dataset.landmark);
+    });
+
+    document.getElementById("photoButtons").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-page]");
+      if (!button) return;
+      const page = Number(button.dataset.page);
+      setActive(document.querySelectorAll("#photoButtons .tool"), (el) => el === button);
+      document.getElementById("photoSlide").src = `${assetDir}/slide-${String(page).padStart(2, "0")}.jpg`;
+      const [title, body] = photoCopy[page];
+      document.getElementById("photoNote").innerHTML = `<h3>${title}</h3><p>${body}</p>`;
+      document.getElementById("photoMeta").innerHTML = `<strong>${title}</strong><span>${body}</span>`;
+    });
+
+    document.getElementById("zoningSlideButtons").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-zoning-slide]");
+      if (!button) return;
+      const page = button.dataset.zoningSlide;
+      setActive(document.querySelectorAll("[data-zoning-slide]"), (el) => el === button);
+      document.getElementById("zoningBase").src = `${assetDir}/slide-${page}.jpg`;
+    });
+
+    function updateZone(zone) {
+      setActive(document.querySelectorAll("[data-zone]"), (el) => el.dataset.zone === zone);
+      const [title, body] = zoneCopy[zone];
+      document.getElementById("zoneNote").innerHTML = `<h3>${title}</h3><p>${body}</p>`;
+    }
+
+    document.getElementById("zoneButtons").addEventListener("click", (event) => {
+      const target = event.target.closest("[data-zone]");
+      if (target) updateZone(target.dataset.zone);
+    });
+
+    document.querySelector(".zone-overlay").addEventListener("click", (event) => {
+      const target = event.target.closest("[data-zone]");
+      if (target) updateZone(target.dataset.zone);
+    });
+
+    function updatePlot(plot) {
+      setActive(document.querySelectorAll("[data-plot]"), (el) => el.dataset.plot === plot);
+      const [title, body] = plotCopy[plot];
+      document.getElementById("plotNote").innerHTML = `<h3>${title}</h3><p>${body}</p>`;
+    }
+
+    document.getElementById("masterplan").addEventListener("click", (event) => {
+      const target = event.target.closest("[data-plot]");
+      if (target) updatePlot(target.dataset.plot);
+    });
+
+    document.getElementById("roadButtons").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-road]");
+      if (!button) return;
+      const road = button.dataset.road;
+      button.classList.toggle("is-active");
+      document.querySelectorAll(`.road-line[data-road="${road}"]`).forEach((line) => {
+        line.classList.toggle("is-active", button.classList.contains("is-active"));
+      });
+      const activeRoads = [...document.querySelectorAll("#roadButtons .is-active")].map((el) => el.dataset.road);
+      const key = activeRoads[activeRoads.length - 1] || road;
+      const [title, body] = roadCopy[key];
+      document.getElementById("roadNote").innerHTML = `<h3>${title}</h3><p>${body}</p>`;
+    });
+
+    document.getElementById("sectionButtons").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-section]");
+      if (!button) return;
+      const key = button.dataset.section;
+      setActive(document.querySelectorAll("#sectionButtons .section-card"), (el) => el === button);
+      const [title, body, page] = sectionCopy[key];
+      document.getElementById("sectionBase").src = `${assetDir}/slide-${String(page).padStart(2, "0")}.jpg`;
+      document.getElementById("sectionNote").innerHTML = `<h3>${title}</h3><p>${body}</p>`;
+    });
+  </script>
+</body>
+</html>
